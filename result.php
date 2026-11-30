@@ -19,9 +19,9 @@ include('includes/connection.php');
     </nav>
     <div class="m1" id="d1">
 <?php
-$stid = $_POST['stid'];
-$branch_id = $_POST['branch_id'];
-$sem_id = $_POST['sem_id'];
+$stid = (int)$_POST["stid"];
+$branch_id = (int)$_POST["branch_id"];
+$sem_id = (int)$_POST["sem_id"];
 $sql = "SELECT student.Name, student.Roll_No, student.Reg_date, student.reg_id, branch.branch, semester.semester FROM student join branch on student.branch_id = branch.branch_id join semester on student.sem_id = semester.sem_id where student.Roll_No = $stid and student.branch_id = $branch_id and student.sem_id = $sem_id";
 $result = mysqli_query($conn, $sql);
 $num = mysqli_num_rows($result);
